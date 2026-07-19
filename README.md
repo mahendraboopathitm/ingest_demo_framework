@@ -1,1 +1,0 @@
-# ingest_demo_framework
