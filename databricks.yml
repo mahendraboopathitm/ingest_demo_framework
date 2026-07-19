@@ -1,0 +1,27 @@
+bundle:
+  name: demo_01_ingestion_bundle
+variables:
+  catalog:
+    default: ingest_framework
+  schema:
+    default: bronze
+resources:
+  pipelines:
+    youtube_ingest:
+      name: demo_01_youtube_pipeline
+      serverless: true
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      libraries:
+      - notebook:
+          path: ./src/youtube_ingest.py
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://<REPLACE_WITH_YOUR_WORKSPACE_HOST>.cloud.databricks.com
+  prod:
+    mode: production
+    workspace:
+      host: https://<REPLACE_WITH_YOUR_WORKSPACE_HOST>.cloud.databricks.com

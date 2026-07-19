@@ -1,0 +1,17 @@
+customer:
+  name: "customer_a"
+  workspace_url: "https://adb-123456789.0.azuredatabricks.net"
+  catalog: "customer_a_catalog"
+  schema: "youtube_ingestion"
+  secret_scope: "customer_a_secrets"
+
+connectors:
+  - name: "youtube"
+    connection_name: "customer_a_youtube"
+    credentials:
+      api_key: "youtube_api_key"
+    tables:
+      - source_table: "video_stats"
+        destination_table: "youtube_video_stats"
+      - source_table: "channel_stats"
+        destination_table: "youtube_channel_stats"

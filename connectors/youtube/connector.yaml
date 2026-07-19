@@ -1,0 +1,16 @@
+name: youtube
+version: 1.0.0
+description: "Ingests YouTube Data API analytics and search statistics."
+required_config:
+  secret_scope: "Databricks secret scope containing credentials"
+credentials:
+  api_key: "Name of the secret key holding the YouTube API key"
+available_tables:
+  - name: video_stats
+    description: "Daily statistics for videos, including views, likes, comments, and shares."
+  - name: channel_stats
+    description: "Daily channel-level summary statistics."
+  - name: search
+    description: "YouTube search results matching specified query parameters."
+  - name: activities
+    description: "Events occurred on YouTube channel (e.g., upload, like, favorite)."

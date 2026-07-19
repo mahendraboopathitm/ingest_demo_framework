@@ -1,0 +1,14 @@
+customer:
+  name: demo_01
+  catalog: ingest_framework
+  schema: bronze
+connectors:
+- name: youtube
+  connection_name: customer_a_youtube
+  credentials:
+    api_key: youtube_api_key
+  tables:
+  - source_table: video_stats
+    destination_table: youtube_video_stats
+  - source_table: channel_stats
+    destination_table: youtube_channel_stats
